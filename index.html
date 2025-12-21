@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Delivery Italian Food - Auténtica comida italiana a domicilio. Pizzas artesanales, hamburguesas gourmet y postres irresistibles. Pedí ahora y disfrutá en casa.">
+    <meta name="keywords" content="delivery, pizza, hamburguesas, comida italiana, a domicilio, argentina">
+    <title>Delivery Italian Food | Sabor Italiano a tu Puerta</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ================================
+           CSS VARIABLES - FÁCIL PERSONALIZACIÓN
+           ================================ */
+        :root {
+            /* Colores principales - Bandera Argentina */
+            --color-primary: #0033A0;        /* Azul Argentina */
+            --color-primary-light: #74ACDF;   /* Azul claro */
+            --color-primary-dark: #001D5F;    /* Azul oscuro */
+            --color-secondary: #FFFFFF;       /* Blanco */
+            --color-accent: #C8102E;          /* Rojo acento italiano */
+
+            /* Colores neutrales */
+            --color-dark: #1A1A1A;
+            --color-gray: #6B7280;
+            --color-light-gray: #F3F4F6;
+            --color-border: #E5E7EB;
+
+            /* Tipografía */
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Inter', sans-serif;
+
+            /* Espaciado */
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 2rem;
+            --spacing-lg: 4rem;
+            --spacing-xl: 6rem;
+
+            /* Otros */
+            --border-radius: 8px;
+            --transition: all 0.3s ease;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        /* ================================
+           RESET Y BASE
+           ================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--color-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* ================================
+           UTILIDADES
+           ================================ */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-sm);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--color-primary);
+            color: var(--color-secondary);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            background: var(--color-primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--color-primary);
+            border: 2px solid var(--color-primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-primary);
+            color: var(--color-secondary);
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 700;
+            color: var(--color-dark);
+            margin-bottom: var(--spacing-sm);
+            text-align: center;
+        }
+
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: var(--color-gray);
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto var(--spacing-lg);
+        }
+
+        /* Animaciones */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ================================
+           NAVBAR
+           ================================ */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.5rem 0;
+            transition: var(--transition);
+            background: transparent;
+        }
+
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-sm);
+            padding: 1rem 0;
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .navbar.scrolled .navbar-logo {
+            color: var(--color-primary);
+        }
+
+        .navbar-logo i {
+            color: var(--color-accent);
+        }
+
+        .navbar-menu {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .navbar-menu a {
+            font-weight: 500;
+            color: var(--color-secondary);
+            position: relative;
+        }
+
+        .navbar.scrolled .navbar-menu a {
+            color: var(--color-dark);
+        }
+
+        .navbar-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--color-accent);
+            transition: var(--transition);
+        }
+
+        .navbar-menu a:hover::after {
+            width: 100%;
+        }
+
+        .navbar-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--color-secondary);
+            cursor: pointer;
+        }
+
+        .navbar.scrolled .navbar-toggle {
+            color: var(--color-primary);
+        }
+
+        /* ================================
+           HERO SECTION
+           ================================ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="1" fill="white" opacity="0.1"/></svg>') repeat;
+            opacity: 0.3;
+        }
+
+        .hero .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-lg);
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            font-family: var(--font-heading);
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 800;
+            color: var(--color-secondary);
+            line-height: 1.2;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .hero-content h1 .highlight {
+            color: var(--color-accent);
+            font-style: italic;
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: var(--spacing-md);
+            max-width: 500px;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* ================================
+           SOCIAL PROOF SECTION
+           ================================ */
+        .social-proof {
+            padding: var(--spacing-lg) 0;
+            background: var(--color-secondary);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card i {
+            font-size: 3rem;
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .stat-number {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: var(--color-gray);
+            font-weight: 500;
+        }
+
+        .testimonial {
+            background: var(--color-light-gray);
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius);
+            max-width: 800px;
+            margin: 0 auto;
+            border-left: 4px solid var(--color-accent);
+        }
+
+        .testimonial-content {
+            font-size: 1.125rem;
+            font-style: italic;
+            color: var(--color-dark);
+            margin-bottom: var(--spacing-sm);
+            line-height: 1.8;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .testimonial-author img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .testimonial-info h4 {
+            font-weight: 600;
+            color: var(--color-dark);
+        }
+
+        .testimonial-info p {
+            color: var(--color-gray);
+            font-size: 0.9rem;
+        }
+
+        .testimonial-stars {
+            color: #FFC107;
+            margin-top: 0.25rem;
+        }
+
+        /* ================================
+           FEATURES / MENU SECTION
+           ================================ */
+        .features {
+            padding: var(--spacing-xl) 0;
+            background: var(--color-light-gray);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: var(--spacing-md);
+        }
+
+        .feature-card {
+            background: var(--color-secondary);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature-image {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .feature-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover .feature-image img {
+            transform: scale(1.1);
+        }
+
+        .feature-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--color-accent);
+            color: var(--color-secondary);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .feature-content {
+            padding: var(--spacing-md);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .feature-content h3 {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: var(--color-dark);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .feature-content p {
+            color: var(--color-gray);
+            margin-bottom: var(--spacing-sm);
+            line-height: 1.7;
+        }
+
+        .feature-link {
+            color: var(--color-primary);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .feature-link:hover {
+            gap: 1rem;
+        }
+
+        /* ================================
+           PROCESS SECTION
+           ================================ */
+        .process {
+            padding: var(--spacing-xl) 0;
+            background: var(--color-secondary);
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-lg);
+        }
+
+        .process-step {
+            text-align: center;
+            position: relative;
+        }
+
+        .process-step::after {
+            content: '';
+            position: absolute;
+            top: 40px;
+            right: -50%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(to right, var(--color-primary-light), transparent);
+            z-index: -1;
+        }
+
+        .process-step:last-child::after {
+            display: none;
+        }
+
+        .process-number {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto var(--spacing-sm);
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-secondary);
+            box-shadow: var(--shadow-md);
+            position: relative;
+        }
+
+        .process-step h3 {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            color: var(--color-dark);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .process-step p {
+            color: var(--color-gray);
+            line-height: 1.6;
+        }
+
+        /* ================================
+           CTA SECTION
+           ================================ */
+        .cta-section {
+            padding: var(--spacing-xl) 0;
+            background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+        }
+
+        .cta-content {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-content h2 {
+            font-family: var(--font-heading);
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: var(--color-secondary);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .cta-content p {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: var(--spacing-md);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--color-secondary);
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .form-group {
+            margin-bottom: var(--spacing-sm);
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--color-dark);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.875rem;
+            border: 2px solid var(--color-border);
+            border-radius: var(--border-radius);
+            font-family: var(--font-body);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--color-primary);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-group.error input,
+        .form-group.error textarea {
+            border-color: var(--color-accent);
+        }
+
+        .error-message {
+            color: var(--color-accent);
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+
+        .form-group.error .error-message {
+            display: block;
+        }
+
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-md);
+            flex-wrap: wrap;
+        }
+
+        .trust-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--color-gray);
+            font-size: 0.875rem;
+        }
+
+        .trust-badge i {
+            color: var(--color-primary);
+            font-size: 1.25rem;
+        }
+
+        .form-success {
+            display: none;
+            background: #10B981;
+            color: white;
+            padding: var(--spacing-sm);
+            border-radius: var(--border-radius);
+            text-align: center;
+            margin-top: var(--spacing-sm);
+        }
+
+        .form-success.show {
+            display: block;
+        }
+
+        /* ================================
+           FOOTER
+           ================================ */
+        .footer {
+            background: var(--color-dark);
+            color: rgba(255, 255, 255, 0.8);
+            padding: var(--spacing-lg) 0 var(--spacing-sm);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .footer-section h3 {
+            font-family: var(--font-heading);
+            color: var(--color-secondary);
+            margin-bottom: var(--spacing-sm);
+            font-size: 1.25rem;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 0.5rem;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .footer-section a:hover {
+            color: var(--color-primary-light);
+            padding-left: 5px;
+        }
+
+        .footer-logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .footer-logo i {
+            color: var(--color-accent);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: var(--spacing-sm);
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--color-primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: var(--spacing-sm);
+            text-align: center;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* ================================
+           RESPONSIVE DESIGN
+           ================================ */
+        @media (max-width: 768px) {
+            .navbar-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background: var(--color-secondary);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                box-shadow: var(--shadow-lg);
+                transition: var(--transition);
+            }
+
+            .navbar-menu.active {
+                right: 0;
+            }
+
+            .navbar-menu a {
+                color: var(--color-dark) !important;
+                font-size: 1.25rem;
+            }
+
+            .navbar-toggle {
+                display: block;
+            }
+
+            .hero .container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-cta {
+                justify-content: center;
+            }
+
+            .hero-image {
+                order: -1;
+            }
+
+            .process-step::after {
+                display: none;
+            }
+
+            .features-grid,
+            .process-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-cta {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .hero-cta .btn {
+                width: 100%;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ================================
+         NAVBAR
+         ================================ -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="#" class="navbar-logo">
+                <i class="fas fa-pizza-slice"></i>
+                <span>Delivery Italian Food</span>
+            </a>
+            <ul class="navbar-menu" id="navbarMenu">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#menu">Menú</a></li>
+                <li><a href="#proceso">Cómo Funciona</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+                <li><a href="#contacto" class="btn btn-primary">Pedí Ahora</a></li>
+            </ul>
+            <button class="navbar-toggle" id="navbarToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ================================
+         HERO SECTION
+         ================================ -->
+    <section class="hero" id="inicio">
+        <div class="container">
+            <div class="hero-content">
+                <h1>
+                    <span class="highlight">Sabor Italiano</span><br>
+                    Directo a tu Puerta
+                </h1>
+                <p>
+                    Pizzas artesanales, hamburguesas gourmet y postres irresistibles.
+                    Disfrutá de la auténtica cocina italiana sin salir de casa.
+                </p>
+                <div class="hero-cta">
+                    <a href="#contacto" class="btn btn-primary">
+                        <i class="fas fa-motorcycle"></i> Hacer Pedido
+                    </a>
+                    <a href="#menu" class="btn btn-secondary">Ver Menú</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://placehold.co/600x600/0033A0/FFFFFF/png?text=Pizza+Italiana+Artesanal"
+                     alt="Pizza Italiana Artesanal"
+                     loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================
+         SOCIAL PROOF SECTION
+         ================================ -->
+    <section class="social-proof">
+        <div class="container">
+            <div class="stats-grid fade-in">
+                <div class="stat-card">
+                    <i class="fas fa-pizza-slice"></i>
+                    <span class="stat-number" data-target="5000">0</span>
+                    <span class="stat-label">Pizzas Entregadas</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-star"></i>
+                    <span class="stat-number" data-target="4.9">0</span>
+                    <span class="stat-label">Calificación Promedio</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-clock"></i>
+                    <span class="stat-number" data-target="30">0</span>
+                    <span class="stat-label">Minutos Promedio</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-heart"></i>
+                    <span class="stat-number" data-target="2500">0</span>
+                    <span class="stat-label">Clientes Felices</span>
+                </div>
+            </div>
+
+            <div class="testimonial fade-in">
+                <p class="testimonial-content">
+                    "La mejor pizza que probé en mucho tiempo. La masa es perfecta, los ingredientes
+                    frescos y la entrega súper rápida. ¡Totalmente recomendado! Un verdadero sabor italiano."
+                </p>
+                <div class="testimonial-author">
+                    <img src="https://placehold.co/100x100/74ACDF/FFFFFF/png?text=MC"
+                         alt="María Castro">
+                    <div class="testimonial-info">
+                        <h4>María Castro</h4>
+                        <p>Cliente frecuente</p>
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================
+         FEATURES / MENU SECTION
+         ================================ -->
+    <section class="features" id="menu">
+        <div class="container">
+            <h2 class="section-title fade-in">Nuestro Menú</h2>
+            <p class="section-subtitle fade-in">
+                Seleccioná entre nuestras especialidades preparadas con ingredientes de primera calidad
+            </p>
+
+            <div class="features-grid">
+                <!-- Pizza -->
+                <div class="feature-card fade-in">
+                    <div class="feature-image">
+                        <img src="https://placehold.co/400x300/C8102E/FFFFFF/png?text=Pizzas+Artesanales"
+                             alt="Pizzas Artesanales"
+                             loading="lazy">
+                        <span class="feature-badge">Especialidad</span>
+                    </div>
+                    <div class="feature-content">
+                        <i class="feature-icon fas fa-pizza-slice"></i>
+                        <h3>Pizzas Artesanales</h3>
+                        <p>
+                            Masa madre fermentada 48 horas, salsa de tomates San Marzano y mozzarella importada.
+                            Elegí entre nuestras 15 variedades o creá la tuya personalizada.
+                        </p>
+                        <a href="#contacto" class="feature-link">
+                            Ver Pizzas <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hamburguesas -->
+                <div class="feature-card fade-in">
+                    <div class="feature-image">
+                        <img src="https://placehold.co/400x300/0033A0/FFFFFF/png?text=Hamburguesas+Gourmet"
+                             alt="Hamburguesas Gourmet"
+                             loading="lazy">
+                        <span class="feature-badge">Popular</span>
+                    </div>
+                    <div class="feature-content">
+                        <i class="feature-icon fas fa-hamburger"></i>
+                        <h3>Hamburguesas Gourmet</h3>
+                        <p>
+                            Carne premium 100% vacuna, pan brioche casero y combinaciones únicas inspiradas
+                            en la tradición italo-americana. Sabor auténtico en cada bocado.
+                        </p>
+                        <a href="#contacto" class="feature-link">
+                            Ver Hamburguesas <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Postres -->
+                <div class="feature-card fade-in">
+                    <div class="feature-image">
+                        <img src="https://placehold.co/400x300/74ACDF/FFFFFF/png?text=Dolci+Italiani"
+                             alt="Postres Italianos"
+                             loading="lazy">
+                        <span class="feature-badge">Dolci</span>
+                    </div>
+                    <div class="feature-content">
+                        <i class="feature-icon fas fa-ice-cream"></i>
+                        <h3>Postres Italianos</h3>
+                        <p>
+                            Tiramisú clásico, panna cotta, gelato artesanal y cannoli siciliano.
+                            El toque dulce perfecto para completar tu experiencia italiana.
+                        </p>
+                        <a href="#contacto" class="feature-link">
+                            Ver Postres <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================
+         PROCESS SECTION
+         ================================ -->
+    <section class="process" id="proceso">
+        <div class="container">
+            <h2 class="section-title fade-in">¿Cómo Funciona?</h2>
+            <p class="section-subtitle fade-in">
+                Pedí tu comida favorita en solo 3 simples pasos
+            </p>
+
+            <div class="process-grid">
+                <div class="process-step fade-in">
+                    <div class="process-number">1</div>
+                    <h3>Elegí tu Plato</h3>
+                    <p>
+                        Navegá nuestro menú y seleccioná entre pizzas, hamburguesas o postres.
+                        Personalizá tu pedido a tu gusto.
+                    </p>
+                </div>
+
+                <div class="process-step fade-in">
+                    <div class="process-number">2</div>
+                    <h3>Realizá el Pedido</h3>
+                    <p>
+                        Completá el formulario con tus datos y dirección.
+                        Te contactamos para confirmar y procesar el pago.
+                    </p>
+                </div>
+
+                <div class="process-step fade-in">
+                    <div class="process-number">3</div>
+                    <h3>Recibí en Casa</h3>
+                    <p>
+                        Preparamos tu pedido al momento y lo entregamos caliente
+                        en tu puerta en promedio 30 minutos.
+                    </p>
+                </div>
+
+                <div class="process-step fade-in">
+                    <div class="process-number">4</div>
+                    <h3>¡Disfrutá!</h3>
+                    <p>
+                        Degustá el auténtico sabor italiano en la comodidad de tu hogar.
+                        Buon appetito!
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================
+         CTA SECTION
+         ================================ -->
+    <section class="cta-section" id="contacto">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="fade-in">¿Listo para Ordenar?</h2>
+                <p class="fade-in">
+                    Completá el formulario y te contactamos en minutos para confirmar tu pedido
+                </p>
+
+                <form class="cta-form fade-in" id="contactForm">
+                    <div class="form-group">
+                        <label for="nombre">Nombre Completo *</label>
+                        <input type="text" id="nombre" name="nombre" required>
+                        <span class="error-message">Por favor ingresá tu nombre</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required>
+                        <span class="error-message">Por favor ingresá un email válido</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="telefono">Teléfono *</label>
+                        <input type="tel" id="telefono" name="telefono" required>
+                        <span class="error-message">Por favor ingresá tu teléfono</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="direccion">Dirección de Entrega *</label>
+                        <input type="text" id="direccion" name="direccion" required>
+                        <span class="error-message">Por favor ingresá tu dirección</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mensaje">Tu Pedido / Comentarios</label>
+                        <textarea id="mensaje" name="mensaje" placeholder="Ej: 2 pizzas margarita, 1 hamburguesa clásica..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-paper-plane"></i> Enviar Pedido
+                    </button>
+
+                    <div class="form-success" id="formSuccess">
+                        <i class="fas fa-check-circle"></i>
+                        ¡Pedido recibido! Te contactaremos en breve.
+                    </div>
+
+                    <div class="trust-badges">
+                        <div class="trust-badge">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Pago Seguro</span>
+                        </div>
+                        <div class="trust-badge">
+                            <i class="fas fa-truck"></i>
+                            <span>Envío Rápido</span>
+                        </div>
+                        <div class="trust-badge">
+                            <i class="fas fa-star"></i>
+                            <span>Calidad Garantizada</span>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================
+         FOOTER
+         ================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-pizza-slice"></i>
+                        <span>Delivery Italian Food</span>
+                    </div>
+                    <p>
+                        Auténtica comida italiana con la tradición y el sabor
+                        que merecés, directo a tu casa.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Enlaces Rápidos</h3>
+                    <a href="#inicio">Inicio</a>
+                    <a href="#menu">Nuestro Menú</a>
+                    <a href="#proceso">Cómo Funciona</a>
+                    <a href="#contacto">Hacer Pedido</a>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Información</h3>
+                    <a href="#">Sobre Nosotros</a>
+                    <a href="#">Preguntas Frecuentes</a>
+                    <a href="#">Política de Privacidad</a>
+                    <a href="#">Términos y Condiciones</a>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <p><i class="fas fa-phone"></i> +54 11 1234-5678</p>
+                    <p><i class="fas fa-envelope"></i> info@deliveryitalianfood.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Buenos Aires, Argentina</p>
+                    <p><i class="fas fa-clock"></i> Lun-Dom: 11:00 - 23:00</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 Delivery Italian Food. Todos los derechos reservados. | Diseñado con <i class="fas fa-heart" style="color: #C8102E;"></i> en Argentina</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================================
+         JAVASCRIPT
+         ================================ -->
+    <script>
+        // ================================
+        // NAVBAR SCROLL EFFECT
+        // ================================
+        const navbar = document.getElementById('navbar');
+        const navbarToggle = document.getElementById('navbarToggle');
+        const navbarMenu = document.getElementById('navbarMenu');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // ================================
+        // MOBILE MENU TOGGLE
+        // ================================
+        navbarToggle.addEventListener('click', () => {
+            navbarMenu.classList.toggle('active');
+            const icon = navbarToggle.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+
+        // Close menu when clicking on a link
+        document.querySelectorAll('.navbar-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navbarMenu.classList.remove('active');
+                const icon = navbarToggle.querySelector('i');
+                icon.classList.add('fa-bars');
+                icon.classList.remove('fa-times');
+            });
+        });
+
+        // ================================
+        // SMOOTH SCROLL
+        // ================================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 80;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ================================
+        // SCROLL ANIMATIONS
+        // ================================
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // ================================
+        // COUNTER ANIMATION
+        // ================================
+        const counters = document.querySelectorAll('.stat-number');
+        const counterSpeed = 200;
+        let counterAnimated = false;
+
+        const animateCounters = () => {
+            if (counterAnimated) return;
+
+            counters.forEach(counter => {
+                const target = parseFloat(counter.getAttribute('data-target'));
+                const increment = target / counterSpeed;
+                let current = 0;
+
+                const updateCounter = () => {
+                    current += increment;
+                    if (current < target) {
+                        counter.textContent = target % 1 === 0
+                            ? Math.ceil(current)
+                            : current.toFixed(1);
+                        setTimeout(updateCounter, 10);
+                    } else {
+                        counter.textContent = target % 1 === 0
+                            ? target
+                            : target.toFixed(1);
+                    }
+                };
+
+                updateCounter();
+            });
+
+            counterAnimated = true;
+        };
+
+        // Trigger counter animation when stats section is visible
+        const statsSection = document.querySelector('.stats-grid');
+        if (statsSection) {
+            const statsObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateCounters();
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            statsObserver.observe(statsSection);
+        }
+
+        // ================================
+        // FORM VALIDATION & SUBMISSION
+        // ================================
+        const contactForm = document.getElementById('contactForm');
+        const formSuccess = document.getElementById('formSuccess');
+
+        // Email validation regex
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        // Phone validation (Argentina format)
+        const phoneRegex = /^[\d\s\-\+\(\)]+$/;
+
+        // Validate individual field
+        const validateField = (field) => {
+            const formGroup = field.closest('.form-group');
+            let isValid = true;
+
+            if (field.hasAttribute('required') && !field.value.trim()) {
+                isValid = false;
+            }
+
+            if (field.type === 'email' && field.value && !emailRegex.test(field.value)) {
+                isValid = false;
+            }
+
+            if (field.type === 'tel' && field.value && !phoneRegex.test(field.value)) {
+                isValid = false;
+            }
+
+            if (isValid) {
+                formGroup.classList.remove('error');
+            } else {
+                formGroup.classList.add('error');
+            }
+
+            return isValid;
+        };
+
+        // Real-time validation
+        contactForm.querySelectorAll('input, textarea').forEach(field => {
+            field.addEventListener('blur', () => {
+                validateField(field);
+            });
+
+            field.addEventListener('input', () => {
+                if (field.closest('.form-group').classList.contains('error')) {
+                    validateField(field);
+                }
+            });
+        });
+
+        // Form submission
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Validate all fields
+            let isFormValid = true;
+            contactForm.querySelectorAll('input[required], textarea[required]').forEach(field => {
+                if (!validateField(field)) {
+                    isFormValid = false;
+                }
+            });
+
+            if (!isFormValid) {
+                return;
+            }
+
+            // Show loading state
+            const submitBtn = contactForm.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
+            submitBtn.disabled = true;
+
+            // Simulate form submission (replace with actual API call)
+            setTimeout(() => {
+                // Show success message
+                formSuccess.classList.add('show');
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+
+                // Reset form
+                contactForm.reset();
+
+                // Hide success message after 5 seconds
+                setTimeout(() => {
+                    formSuccess.classList.remove('show');
+                }, 5000);
+
+                // TODO: Replace this with actual form submission to your backend
+                // Example:
+                // fetch('/api/order', {
+                //     method: 'POST',
+                //     headers: { 'Content-Type': 'application/json' },
+                //     body: JSON.stringify({
+                //         nombre: document.getElementById('nombre').value,
+                //         email: document.getElementById('email').value,
+                //         telefono: document.getElementById('telefono').value,
+                //         direccion: document.getElementById('direccion').value,
+                //         mensaje: document.getElementById('mensaje').value
+                //     })
+                // });
+            }, 1500);
+        });
+
+        // ================================
+        // LAZY LOADING IMAGES
+        // ================================
+        if ('IntersectionObserver' in window) {
+            const imageObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        img.src = img.getAttribute('src');
+                        img.classList.add('loaded');
+                        imageObserver.unobserve(img);
+                    }
+                });
+            });
+
+            document.querySelectorAll('img[loading="lazy"]').forEach(img => {
+                imageObserver.observe(img);
+            });
+        }
+
+        // ================================
+        // PERFORMANCE OPTIMIZATION
+        // ================================
+
+        // Debounce function for scroll events
+        const debounce = (func, wait) => {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        };
+
+        // Log page load time (for development)
+        window.addEventListener('load', () => {
+            const loadTime = window.performance.timing.domContentLoadedEventEnd -
+                           window.performance.timing.navigationStart;
+            console.log(`Página cargada en ${loadTime}ms`);
+        });
+    </script>
+
+    <!--
+    ================================
+    INSTRUCCIONES DE PERSONALIZACIÓN
+    ================================
+
+    Para personalizar esta landing page:
+
+    1. COLORES: Modificá las variables CSS en la sección :root (líneas 30-50)
+       - --color-primary: Color principal de la marca
+       - --color-accent: Color de acento para CTAs
+
+    2. TEXTOS: Buscá los comentarios "TODO:" en el HTML y reemplazá con tu contenido
+       - Títulos y descripciones en cada sección
+       - Información de contacto en el footer
+
+    3. IMÁGENES: Reemplazá los placeholders de placehold.co con tus imágenes reales
+       - Hero image (línea ~470)
+       - Feature images (líneas ~550+)
+       - Testimonial image (línea ~500)
+
+    4. FORMULARIO: Configurá el envío del formulario (línea ~1150)
+       - Reemplazá el setTimeout con una llamada real a tu API
+       - Agregá tu endpoint de backend
+
+    5. REDES SOCIALES: Actualizá los links del footer (líneas ~780+)
+       - Facebook, Instagram, WhatsApp, etc.
+
+    6. TIPOGRAFÍA: Cambiá las fuentes de Google Fonts si querés (línea ~15)
+       - --font-heading: Para títulos
+       - --font-body: Para texto general
+
+    7. SEO: Actualizá los meta tags en el <head> (líneas 5-8)
+       - Description, keywords, title
+
+    ================================
+    -->
+</body>
+</html>
