@@ -418,20 +418,33 @@
             font-style: italic;
             display: inline-block;
             animation: neonPulse 2s ease-in-out infinite;
+            /* Stroke para mejor legibilidad */
+            -webkit-text-stroke: 2px var(--color-primary-dark);
+            paint-order: stroke fill;
         }
 
         @keyframes neonPulse {
             0%, 100% {
                 text-shadow:
-                    0 0 10px rgba(249, 168, 37, 0.8),
-                    0 0 20px rgba(249, 168, 37, 0.6),
-                    0 0 30px rgba(249, 168, 37, 0.4);
+                    /* Borde definido para legibilidad */
+                    -2px -2px 0 var(--color-primary-dark),
+                    2px -2px 0 var(--color-primary-dark),
+                    -2px 2px 0 var(--color-primary-dark),
+                    2px 2px 0 var(--color-primary-dark),
+                    /* Glow suave reducido */
+                    0 0 15px rgba(249, 168, 37, 0.4),
+                    0 0 25px rgba(249, 168, 37, 0.2);
             }
             50% {
                 text-shadow:
-                    0 0 20px rgba(249, 168, 37, 1),
-                    0 0 30px rgba(249, 168, 37, 0.8),
-                    0 0 40px rgba(249, 168, 37, 0.6);
+                    /* Borde definido para legibilidad */
+                    -2px -2px 0 var(--color-primary-dark),
+                    2px -2px 0 var(--color-primary-dark),
+                    -2px 2px 0 var(--color-primary-dark),
+                    2px 2px 0 var(--color-primary-dark),
+                    /* Glow más intenso pero controlado */
+                    0 0 20px rgba(249, 168, 37, 0.6),
+                    0 0 30px rgba(249, 168, 37, 0.3);
             }
         }
 
